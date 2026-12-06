@@ -25,7 +25,10 @@ The notebook goes through the following parts in order:
 2. Feature selection (columns that are only known after the booking are removed)
 3. Time-based split (train: Jul 2015 – Dec 2016, validation: Jan – Apr 2017, test: May – Aug 2017)
 4. Models: baseline, logistic regression, random forest, gradient boosting
-5. Tuning and final evaluation on the test set
+5. Tuning and threshold selection (validation set)
+6. Feature importance
+7. Final evaluation on the test set, comparison of all models
+8. Conclusions
 
 ## Results
 
@@ -36,7 +39,7 @@ We compared a baseline (always predicts the overall cancellation rate) with logi
 | Baseline | 0.50 | 0.00 | 0.59 |
 | Gradient boosting | 0.83 | 0.70 | 0.75 |
 
-The model predicts cancellations much better than the baseline, but it works less well on summer 2017 than on earlier months, because cancellations at the resort hotel rose during that period.
+The model predicts cancellations much better than the baseline, but it works less well on summer 2017 than on earlier months, because cancellations at the resort hotel rose during that period. We also tested logistic regression and random forest for comparison. On the test set all three models performed similarly (ROC AUC 0.82–0.83).
 
 ## How to replicate our research
 
@@ -54,7 +57,6 @@ The model predicts cancellations much better than the baseline, but it works les
 
    
 3. The data is already in the `data/` folder. If it is missing, download `hotel_bookings.csv` from [Kaggle](https://www.kaggle.com/datasets/mathsian/hotel-bookings?select=hotel_bookings.csv) and put it there.
-   ```
 
 4. Open the notebook and run all cells
    ```bash
